@@ -1,0 +1,15 @@
+{
+  "name": "enterprise-ai-support-assistant-frontend",
+  "version": "1.0.0",
+  "description": "Node.js gateway and JavaScript chat UI for the Enterprise AI Support Assistant",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

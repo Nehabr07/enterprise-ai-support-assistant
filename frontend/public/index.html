@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enterprise AI Support Assistant</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">AI</div>
+        <div>
+          <h1>Support Assistant</h1>
+          <p class="subtitle">IT · HR · Billing</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <span id="route-badge" class="badge badge-route" title="Department handling this conversation" hidden></span>
+        <span id="provider-badge" class="badge" title="AI provider">connecting…</span>
+        <button id="new-chat" type="button" class="btn btn-secondary">New chat</button>
+      </div>
+    </header>
+
+    <main id="messages" class="messages" aria-live="polite" aria-label="Conversation">
+      <section id="empty-state" class="empty">
+        <h2>How can we help today?</h2>
+        <p>Ask about accounts and devices, leave and payroll, or invoices and payments.</p>
+        <div class="suggestions">
+          <button type="button" class="chip" data-prompt="My VPN keeps disconnecting every few minutes. What should I try?">VPN keeps disconnecting</button>
+          <button type="button" class="chip" data-prompt="How do I request parental leave?">Request parental leave</button>
+          <button type="button" class="chip" data-prompt="I was charged twice on my last invoice. How do I get a refund?">Charged twice on an invoice</button>
+          <button type="button" class="chip" data-prompt="My account is locked after too many password attempts.">Account locked</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="error" class="error" role="alert" hidden></div>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <label for="input" class="visually-hidden">Message</label>
+      <textarea id="input" rows="1" maxlength="4000" placeholder="Describe your issue… (Enter to send, Shift+Enter for a new line)"></textarea>
+      <div class="composer-meta">
+        <span id="counter" class="counter">0 / 4000</span>
+        <button id="send" type="submit" class="btn btn-primary" disabled>Send</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="/sse.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

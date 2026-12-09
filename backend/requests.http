@@ -1,0 +1,38 @@
+### Try the API from VS Code (REST Client extension), Visual Studio or Rider.
+@api = http://localhost:5080
+
+### Health check (shows whether OpenAI or mock mode is active)
+GET {{api}}/health
+
+### 1. Create a session — copy "sessionId" from the response into @session
+POST {{api}}/api/chat/sessions
+
+###
+@session = 00000000-0000-0000-0000-000000000000
+
+### 2. Ask a question (full response)
+POST {{api}}/api/chat/sessions/{{session}}/messages
+Content-Type: application/json
+
+{ "message": "My VPN keeps disconnecting every 10 minutes" }
+
+### 3. Ask a question (streamed as Server-Sent Events)
+POST {{api}}/api/chat/sessions/{{session}}/stream
+Content-Type: application/json
+
+{ "message": "How do I request parental leave?" }
+
+### 4. Conversation history
+GET {{api}}/api/chat/sessions/{{session}}
+
+### 5. Invalid request — rejected by the validation middleware (400)
+POST {{api}}/api/chat/sessions/{{session}}/messages
+Content-Type: application/json
+
+{ "message": "   " }
+
+### 6. Validation metrics
+GET {{api}}/api/metrics/validation
+
+### 7. End the session
+DELETE {{api}}/api/chat/sessions/{{session}}
